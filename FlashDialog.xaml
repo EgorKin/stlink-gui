@@ -1,0 +1,42 @@
+﻿<Window x:Class="StlinkGui.FlashDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StlinkGui"
+        mc:Ignorable="d"
+        Title="Flash device"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <StackPanel Margin="12">
+        <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="140"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       Text="Address to write at:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <TextBox x:Name="flash_dialog_entry"
+                     Grid.Column="1"
+                     FontFamily="Consolas"
+                     VerticalContentAlignment="Center"/>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="flash_dialog_cancel_button"
+                    Content="_Cancel"
+                    IsCancel="True"
+                    Width="75"
+                    Margin="0,0,8,0"/>
+            <Button x:Name="flash_dialog_ok_button"
+                    Content="_OK"
+                    IsDefault="True"
+                    Width="75"
+                    Click="OnOkClick"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
